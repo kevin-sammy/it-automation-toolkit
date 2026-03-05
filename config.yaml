@@ -1,0 +1,22 @@
+# ─────────────────────────────────────────────────────────
+# IT Automation Toolkit — Configuration File
+# ─────────────────────────────────────────────────────────
+
+network:
+  hosts:
+    - 8.8.8.8        # Google DNS
+    - 1.1.1.1        # Cloudflare DNS
+    - 192.168.1.1    # Default gateway (update to your router IP)
+  interval: 10       # Seconds between checks in watch mode
+  count: 4           # Number of pings per host
+
+incidents:
+  db_path: incidents.db
+
+health:
+  interval: 15       # Seconds between reports in watch mode
+  thresholds:
+    cpu_pct: 85      # Alert when CPU exceeds this %
+    ram_pct: 90      # Alert when RAM exceeds this %
+    disk_pct: 90     # Alert when Disk exceeds this %
+    swap_pct: 70     # Alert when Swap exceeds this %
